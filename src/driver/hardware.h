@@ -98,6 +98,9 @@ void Display_1080P24(int mode);
 void Display_HDZ(int mode, int is_43);
 void Display_Osd(bool enable);
 
+void Display_SBS_3D_Enable(int mode, bool swap);
+void Display_SBS_3D_Disable(void);
+
 void Set_Brightness(uint8_t bri);
 void Set_Contrast(uint8_t con);
 void Set_Saturation(uint8_t sat);

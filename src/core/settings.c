@@ -244,6 +244,10 @@ const setting_t g_setting_defaults = {
         .calib_min = 1600,
         .calib_max = 2100,
     },
+    .playback = {
+        .sbs_mode = SETTING_PLAYBACK_3D_AUTO,
+        .sbs_swap = false,
+    },
     .has_all_features = true,
 };
 
@@ -498,6 +502,10 @@ void settings_load(void) {
     // analog rssi
     g_setting.analog_rssi.calib_min = ini_getl("analog_rssi", "calib_min", g_setting_defaults.analog_rssi.calib_min, SETTING_INI);
     g_setting.analog_rssi.calib_max = ini_getl("analog_rssi", "calib_max", g_setting_defaults.analog_rssi.calib_max, SETTING_INI);
+
+    // playback 3D SBS
+    g_setting.playback.sbs_mode = ini_getl("playback", "sbs_mode", g_setting_defaults.playback.sbs_mode, SETTING_INI);
+    g_setting.playback.sbs_swap = settings_get_bool("playback", "sbs_swap", g_setting_defaults.playback.sbs_swap);
 
     // language
     if (!language_config()) {

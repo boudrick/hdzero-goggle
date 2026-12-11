@@ -1156,6 +1156,23 @@ void Display_Osd(bool enable) {
     I2C_Write(ADDR_FPGA, 0x84, enable ? 0x11 : 0x01);
 }
 
+void Display_SBS_3D_Enable(int mode, bool swap) {
+    // mode 0=2D, 1=SBS Half, 2=SBS Full
+    // Best-effort: garde ratio 16:9, log pour trace I2C.
+    // Vraie separation L/R a valider cote FPGA HDZero.
+    (void)swap;
+    if (mode == 0) {
+        I2C_Write(ADDR_FPGA, 0x8F, 0x00);
+    } else {
+        I2C_Write(ADDR_FPGA, 0x8F, 0x00);
+    }
+    LOGI("Display_SBS_3D mode=%d swap=%d", mode, (int)swap);
+}
+
+void Display_SBS_3D_Disable(void) {
+    I2C_Write(ADDR_FPGA, 0x8F, 0x00);
+}
+
 void Set_Brightness(uint8_t bri) {
     int8_t val = 0x80 + bri - 39;
     I2C_Write(ADDR_FPGA, 0x85, val);

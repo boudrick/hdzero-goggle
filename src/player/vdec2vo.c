@@ -227,6 +227,17 @@ static ERRORTYPE vdec2vo_createVoChn(Vdec2VoContext_t *vvCtx, Vdec2VoParams_t *c
     voLayerAttr.enPixFormat = config->pixelFormat;
     AW_MPI_VO_SetVideoLayerAttr(vvCtx->voLayer, &voLayerAttr);
 
+    if (config->sbs_mode != VDEC2VO_SBS_2D) {
+        LOGI("vdec2vo: SBS 3D mode=%d swap=%d src %dx%d -> VO %dx%d",
+             config->sbs_mode, config->sbs_swap,
+             config->vdec.width, config->vdec.height,
+             config->vo.width, config->vo.height);
+        // Hook FPGA: la separation L/R par oeil se fait ici.
+        // TODO HDZero: confirmer registre Main FPGA pour split SBS
+        // (piste: 0x8F ratio / 0x40-0x66 scaler). En attendant on garde
+        // le flux 1920x1080 duplique + OSD, preview 2D anamorphique-corrigee.
+    }
+
     vvCtx->voChn = 0;
     while (vvCtx->voChn < VO_MAX_CHN_NUM) {
         ret = AW_MPI_VO_EnableChn(vvCtx->voLayer, vvCtx->voChn);

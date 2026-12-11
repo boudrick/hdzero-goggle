@@ -21,6 +21,10 @@
 #include "vdec2vo.h"
 #include "version.h"
 
+// 3D SBS playback state (set by ui_player before media_instantiate)
+int g_playback_sbs_active = 0; // 0=2D, 1=SBS Half, 2=SBS Full
+bool g_playback_sbs_swap = false;
+
 #ifdef EVB_DEBUG
 #define PLAY_HDZERO 0
 #else
@@ -252,6 +256,9 @@ media_t *media_instantiate(char *filename, notify_cb_t notify) {
         vvParams.vo.intfType = VO_intfTYPE;
         vvParams.vo.intfSync = VO_intfSYNC;
         vvParams.vo.uiChn = VO_uiCHN;
+
+        vvParams.sbs_mode = g_playback_sbs_active;
+        vvParams.sbs_swap = g_playback_sbs_swap;
 
         vvParams.clkChn = playCtx->dmx->clkChn;
         vvParams.dmxChn = playCtx->dmx->dmxChn;

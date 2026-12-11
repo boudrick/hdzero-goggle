@@ -28,6 +28,12 @@ typedef struct
     uint16_t height;
 } VdecParams_t;
 
+typedef enum {
+    VDEC2VO_SBS_2D = 0,
+    VDEC2VO_SBS_HALF = 1,
+    VDEC2VO_SBS_FULL = 2,
+} vdec2vo_sbs_t;
+
 typedef struct
 {
     VO_INTF_TYPE_E intfType;
@@ -46,6 +52,9 @@ typedef struct
 
     DEMUX_CHN dmxChn;
     CLOCK_CHN clkChn;
+
+    int sbs_mode;  // 0=2D, 1=SBS Half, 2=SBS Full (vdec2vo_sbs_t)
+    bool sbs_swap; // false=L|R, true=R|L
 } Vdec2VoParams_t;
 
 typedef struct

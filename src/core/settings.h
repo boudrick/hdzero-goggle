@@ -289,6 +289,18 @@ typedef struct {
     uint16_t calib_max;
 } setting_analog_rssi_t;
 
+typedef enum {
+    SETTING_PLAYBACK_3D_AUTO = 0,
+    SETTING_PLAYBACK_3D_OFF = 1,
+    SETTING_PLAYBACK_3D_SBS_HALF = 2,
+    SETTING_PLAYBACK_3D_SBS_FULL = 3
+} setting_playback_3d_t;
+
+typedef struct {
+    setting_playback_3d_t sbs_mode; // 0=Auto,1=2D,2=SBS Half,3=SBS Full
+    bool sbs_swap;                  // false=L|R, true=R|L
+} setting_playback_t;
+
 typedef struct {
     setting_scan_t scan;
     setting_fan_t fans;
@@ -307,6 +319,7 @@ typedef struct {
     setting_storage_t storage;
     language_t language;
     setting_analog_rssi_t analog_rssi;
+    setting_playback_t playback;
     bool has_all_features;
 } setting_t;
 
